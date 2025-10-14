@@ -249,6 +249,72 @@
         </div>
     </footer>
 
+    <!-- Customer Information Modal -->
+    <div class="modal fade" id="customerInfoModal" tabindex="-1" aria-labelledby="customerInfoModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="customerInfoModalLabel" data-ar="معلومات الطالب" data-en="Student Information">معلومات الطالب</h5>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="إغلاق / Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="customer-info-form">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label" data-ar="الاسم الكامل" data-en="Full Name">
+                                <span data-ar="الاسم الكامل" data-en="Full Name">الاسم الكامل</span>
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="fullName"
+                                   required
+                                   aria-required="true"
+                                   placeholder="أدخل اسمك الكامل / Enter your full name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label" data-ar="البريد الإلكتروني" data-en="Email Address">
+                                <span data-ar="البريد الإلكتروني" data-en="Email Address">البريد الإلكتروني</span>
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input type="email"
+                                   class="form-control"
+                                   id="email"
+                                   required
+                                   aria-required="true"
+                                   placeholder="example@domain.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label" data-ar="رقم الهاتف (اختياري)" data-en="Phone Number (optional)">
+                                <span data-ar="رقم الهاتف (اختياري)" data-en="Phone Number (optional)">رقم الهاتف (اختياري)</span>
+                            </label>
+                            <input type="tel"
+                                   class="form-control"
+                                   id="phone"
+                                   placeholder="+966 5X XXX XXXX">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal"
+                            aria-label="إلغاء / Cancel"
+                            data-ar="إلغاء"
+                            data-en="Cancel">إلغاء</button>
+                    <button type="button"
+                            id="proceed-to-payment"
+                            class="btn btn-primary"
+                            aria-label="متابعة للدفع / Proceed to Payment"
+                            data-ar="متابعة للدفع"
+                            data-en="Proceed to Payment">متابعة للدفع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Payment Modal -->
     <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -261,6 +327,10 @@
                             aria-label="إغلاق / Close"></button>
                 </div>
                 <div class="modal-body">
+                    <div class="customer-summary mb-3 p-3 bg-light rounded">
+                        <p class="mb-1"><strong data-ar="الاسم:" data-en="Name:">الاسم:</strong> <span id="summary-name"></span></p>
+                        <p class="mb-0"><strong data-ar="البريد الإلكتروني:" data-en="Email:">البريد الإلكتروني:</strong> <span id="summary-email"></span></p>
+                    </div>
                     <label for="card-element" class="form-label" data-ar="معلومات البطاقة" data-en="Card Information">معلومات البطاقة</label>
                     <div id="card-element" role="textbox" aria-label="Credit card number input"></div>
                     <div id="card-errors" role="alert" aria-live="polite"></div>
@@ -278,6 +348,34 @@
                             aria-label="ادفع ٦,٩٣٠ ريال / Pay 6,930 SAR"
                             data-ar="ادفع ٦,٩٣٠ ريال"
                             data-en="Pay 6,930 SAR">ادفع ٦,٩٣٠ ريال</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="alertdialog">
+            <div class="modal-content">
+                <div class="modal-header" id="notification-header">
+                    <h5 class="modal-title" id="notificationModalLabel">
+                        <i id="notificationIcon" aria-hidden="true"></i>
+                        <span id="notificationTitle"></span>
+                    </h5>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="إغلاق / Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="notificationMessage"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-primary"
+                            data-bs-dismiss="modal"
+                            data-ar="حسناً"
+                            data-en="OK">حسناً</button>
                 </div>
             </div>
         </div>

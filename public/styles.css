@@ -315,3 +315,67 @@ body.ltr .payment-btn i {
         box-shadow: inset 0px 0px 0px 30px #4bb71b;
     }
 }
+
+/* Notification Modal Styles */
+#notificationModal .modal-header {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+#notificationModal .modal-header.success {
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+    color: #155724;
+}
+
+#notificationModal .modal-header.error {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: #721c24;
+}
+
+#notificationModal .modal-header.warning {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    color: #856404;
+}
+
+#notificationModal .modal-header.info {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #004085;
+}
+
+#notificationIcon {
+    font-size: 24px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+#notificationModal .modal-body {
+    padding: 30px;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* Customer Info Form */
+.customer-summary {
+    background-color: #f8f9fa;
+    border-left: 4px solid #667eea;
+}
+
+[dir="rtl"] .customer-summary {
+    border-left: none;
+    border-right: 4px solid #667eea;
+}
+
+/* Loading animation for buttons */
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

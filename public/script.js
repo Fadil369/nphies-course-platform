@@ -5,6 +5,11 @@ class NPHIESCoursePage {
         this.coursePrice = 6930; // SAR
         this.stripe = null;
         this.cardElement = null;
+        this.customerInfo = {
+            name: '',
+            email: '',
+            phone: ''
+        };
         
         this.initializeStripe();
         this.initializeEventListeners();
@@ -42,14 +47,19 @@ class NPHIESCoursePage {
 
     // Initialize Event Listeners
     initializeEventListeners() {
-        // Stripe payment button
+        // Stripe payment button - show customer info modal first
         document.getElementById('stripe-button').addEventListener('click', () => {
-            this.showStripeModal();
+            this.showCustomerInfoModal('stripe');
         });
 
-        // PayPal payment button
+        // PayPal payment button - show customer info modal first
         document.getElementById('paypal-button').addEventListener('click', () => {
-            this.processPayPalPayment();
+            this.showCustomerInfoModal('paypal');
+        });
+
+        // Proceed to payment button in customer info modal
+        document.getElementById('proceed-to-payment').addEventListener('click', () => {
+            this.validateAndProceed();
         });
 
         // Language toggle
@@ -73,9 +83,87 @@ class NPHIESCoursePage {
         });
     }
 
+    // Show Customer Info Modal
+    showCustomerInfoModal(paymentMethod) {
+        this.selectedPaymentMethod = paymentMethod;
+        const modal = new bootstrap.Modal(document.getElementById('customerInfoModal'));
+        modal.show();
+    }
+
+    // Validate customer info and proceed to payment
+    validateAndProceed() {
+        const name = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+
+        // Validate required fields
+        if (!name || !email) {
+            this.showNotification('error', 
+                this.currentLanguage === 'ar' ? 'خطأ' : 'Error',
+                this.currentLanguage === 'ar' ? 'يرجى ملء جميع الحقول المطلوبة' : 'Please fill in all required fields'
+            );
+            return;
+        }
+
+        // Validate email format
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            this.showNotification('error',
+                this.currentLanguage === 'ar' ? 'خطأ' : 'Error',
+                this.currentLanguage === 'ar' ? 'البريد الإلكتروني غير صحيح' : 'Invalid email format'
+            );
+            return;
+        }
+
+        // Store customer info
+        this.customerInfo = { name, email, phone };
+
+        // Close customer info modal
+        const customerModal = bootstrap.Modal.getInstance(document.getElementById('customerInfoModal'));
+        customerModal.hide();
+
+        // Proceed based on payment method
+        if (this.selectedPaymentMethod === 'stripe') {
+            this.showStripeModal();
+        } else if (this.selectedPaymentMethod === 'paypal') {
+            this.processPayPalPayment();
+        }
+    }
+
     // Show Stripe Payment Modal
     showStripeModal() {
+        // Update customer summary in payment modal
+        document.getElementById('summary-name').textContent = this.customerInfo.name;
+        document.getElementById('summary-email').textContent = this.customerInfo.email;
+
         const modal = new bootstrap.Modal(document.getElementById('paymentModal'));
+        modal.show();
+    }
+
+    // Show Notification Modal (replaces alert())
+    showNotification(type, title, message) {
+        const modal = new bootstrap.Modal(document.getElementById('notificationModal'));
+        const header = document.getElementById('notification-header');
+        const icon = document.getElementById('notificationIcon');
+        const titleEl = document.getElementById('notificationTitle');
+        const messageEl = document.getElementById('notificationMessage');
+
+        // Reset classes
+        header.className = 'modal-header ' + type;
+
+        // Set icon based on type
+        const icons = {
+            success: 'fas fa-check-circle',
+            error: 'fas fa-times-circle',
+            warning: 'fas fa-exclamation-triangle',
+            info: 'fas fa-info-circle'
+        };
+        icon.className = icons[type] || icons.info;
+
+        // Set content
+        titleEl.textContent = title;
+        messageEl.textContent = message;
+
         modal.show();
     }
 
@@ -90,18 +178,23 @@ class NPHIESCoursePage {
         submitButton.disabled = true;
 
         try {
-            // Create payment intent
+            // Create payment intent with customer info
             const response = await fetch('/create-payment-intent', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    amount: this.coursePrice * 100, // Convert to cents
-                    currency: 'sar',
-                    course: 'nphies-integration'
+                    course: 'nphies-integration',
+                    email: this.customerInfo.email,
+                    name: this.customerInfo.name
                 }),
             });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Failed to create payment intent');
+            }
 
             const { client_secret } = await response.json();
 
@@ -110,22 +203,44 @@ class NPHIESCoursePage {
                 payment_method: {
                     card: this.cardElement,
                     billing_details: {
-                        name: 'NPHIES Course Student',
+                        name: this.customerInfo.name,
+                        email: this.customerInfo.email
                     },
                 }
             });
 
             if (result.error) {
-                this.showError(result.error.message);
+                // Show error notification
+                this.showNotification('error',
+                    this.currentLanguage === 'ar' ? 'فشل الدفع' : 'Payment Failed',
+                    result.error.message
+                );
             } else {
-                this.showSuccess();
+                // Payment successful
+                this.showNotification('success',
+                    this.currentLanguage === 'ar' ? 'نجح الدفع!' : 'Payment Successful!',
+                    this.currentLanguage === 'ar' ? 
+                        'تم معالجة دفعتك بنجاح. ستتلقى رسالة تأكيد عبر البريد الإلكتروني مع تفاصيل الوصول للدورة.' :
+                        'Your payment has been processed successfully. You will receive a confirmation email with course access details.'
+                );
+                
+                // Close payment modal
+                const paymentModal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+                paymentModal.hide();
+                
+                // Redirect to course after delay
                 setTimeout(() => {
                     this.redirectToCourse();
                 }, 3000);
             }
         } catch (error) {
-            this.showError(this.currentLanguage === 'ar' ? 
-                'حدث خطأ في معالجة الدفع' : 'Payment processing error');
+            console.error('Payment error:', error);
+            this.showNotification('error',
+                this.currentLanguage === 'ar' ? 'خطأ في الدفع' : 'Payment Error',
+                this.currentLanguage === 'ar' ? 
+                    'حدث خطأ في معالجة الدفع. يرجى المحاولة مرة أخرى.' : 
+                    'An error occurred processing your payment. Please try again.'
+            );
         } finally {
             submitButton.innerHTML = originalText;
             submitButton.disabled = false;
@@ -161,26 +276,18 @@ class NPHIESCoursePage {
         // Redirect to PayPal
         const paypalUrl = `https://paypal.me/brainsait/${usdAmount}USD`;
         
-        // Store payment info for verification
-        localStorage.setItem('nphies_payment_pending', JSON.stringify({
-            method: 'paypal',
-            amount: this.coursePrice,
-            timestamp: Date.now()
-        }));
+        // Show instructions before redirecting
+        this.showNotification('info',
+            this.currentLanguage === 'ar' ? 'الدفع عبر PayPal' : 'PayPal Payment',
+            this.currentLanguage === 'ar' ? 
+                `سيتم توجيهك إلى PayPal لإتمام الدفع بمبلغ ${usdAmount} دولار (${this.coursePrice} ريال). يرجى استخدام البريد الإلكتروني: ${this.customerInfo.email} عند الدفع. ستحصل على رابط الدورة عبر البريد الإلكتروني بعد التحقق من الدفع.` :
+                `You will be redirected to PayPal to complete payment of $${usdAmount} (${this.coursePrice} SAR). Please use email: ${this.customerInfo.email} when paying. You will receive the course link via email after payment verification.`
+        );
         
-        window.open(paypalUrl, '_blank');
-        
-        // Show payment verification message
-        this.showPayPalInstructions();
-    }
-
-    // Show PayPal Instructions
-    showPayPalInstructions() {
-        const message = this.currentLanguage === 'ar' ? 
-            'سيتم توجيهك إلى PayPal لإتمام الدفع. بعد الدفع، ستحصل على رابط الدورة عبر البريد الإلكتروني.' :
-            'You will be redirected to PayPal to complete payment. After payment, you will receive the course link via email.';
-            
-        alert(message);
+        // Open PayPal in new tab
+        setTimeout(() => {
+            window.open(paypalUrl, '_blank');
+        }, 3000);
     }
 
     // Toggle Language
@@ -208,47 +315,9 @@ class NPHIESCoursePage {
             this.currentLanguage === 'ar' ? 'English' : 'العربية';
     }
 
-    // Show Success Message
-    showSuccess() {
-        const modal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
-        modal.hide();
-        
-        const successHtml = `
-            <div class="alert alert-success text-center" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999; min-width: 300px;">
-                <svg class="success-checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
-                    <circle class="success-checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
-                    <path class="success-checkmark__check" fill="none" d="m14.1 27.2l7.1 7.2 16.7-16.8"/>
-                </svg>
-                <h4>${this.currentLanguage === 'ar' ? 'تم الدفع بنجاح!' : 'Payment Successful!'}</h4>
-                <p>${this.currentLanguage === 'ar' ? 
-                    'سيتم توجيهك إلى الدورة خلال ثوانٍ...' : 
-                    'Redirecting to course in a few seconds...'}</p>
-            </div>
-        `;
-        
-        document.body.insertAdjacentHTML('beforeend', successHtml);
-    }
-
-    // Show Error Message
-    showError(message) {
-        const errorDiv = document.getElementById('card-errors');
-        errorDiv.textContent = message;
-        
-        setTimeout(() => {
-            errorDiv.textContent = '';
-        }, 5000);
-    }
-
-    // Redirect to Course
+    // Redirect to Course (no localStorage - server-side verification only)
     redirectToCourse() {
-        // Store enrollment info
-        localStorage.setItem('nphies_enrollment', JSON.stringify({
-            enrolled: true,
-            timestamp: Date.now(),
-            paymentMethod: 'stripe'
-        }));
-        
-        // Redirect to Moodle course
+        // Redirect to Moodle course - user will receive login details via email
         window.location.href = 'https://lms.brainsait.com/nphies/courses/integrations';
     }
 }
@@ -266,24 +335,5 @@ function formatPrice(amount, currency = 'SAR') {
     }).format(amount);
 }
 
-// Check for returning PayPal users
-window.addEventListener('load', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('paypal') === 'success') {
-        // Handle PayPal return
-        const pendingPayment = localStorage.getItem('nphies_payment_pending');
-        if (pendingPayment) {
-            localStorage.removeItem('nphies_payment_pending');
-            localStorage.setItem('nphies_enrollment', JSON.stringify({
-                enrolled: true,
-                timestamp: Date.now(),
-                paymentMethod: 'paypal'
-            }));
-            
-            alert('Payment confirmed! Redirecting to course...');
-            setTimeout(() => {
-                window.location.href = 'https://lms.brainsait.com/nphies/courses/integrations';
-            }, 2000);
-        }
-    }
-});
+// Note: PayPal payments are processed via webhook
+// Users will receive enrollment confirmation via email after payment verification
