@@ -136,8 +136,16 @@ class NPHIESCoursePage {
     initializePayPal() {
         // PayPal SDK will be loaded dynamically when needed
         if (!window.paypal) {
+            const config = window.NPHIES_CONFIG || {};
+            const paypalClientId = config.PAYPAL_CLIENT_ID;
+
+            if (!paypalClientId) {
+                console.error('PayPal client ID not found in configuration');
+                return;
+            }
+
             const script = document.createElement('script');
-            script.src = 'https://www.paypal.com/sdk/js?client-id=AQ1c1oOA3PUAUesaL7C5czjb8y2AuibCFk4RL59mSYvpJEu_2dDXxuvWfR0UYLZI7z7_71F0KBYpdA6X&currency=USD';
+            script.src = `https://www.paypal.com/sdk/js?client-id=${paypalClientId}&currency=USD`;
             script.onload = () => {
                 console.log('PayPal SDK loaded');
             };
