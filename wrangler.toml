@@ -1,10 +1,32 @@
 name = "nphies-course-landing"
 compatibility_date = "2023-10-30"
+pages_build_output_dir = "public"
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "nphies-payments"
+database_id = "REPLACE_WITH_ACTUAL_DATABASE_ID"
 
 [env.production]
 name = "nphies-course-production"
 vars = { NODE_ENV = "production", COURSE_PRICE_SAR = "6930", COURSE_ORIGINAL_PRICE_SAR = "9360", MOODLE_URL = "https://lms.brainsait.com", NPHIES_COURSE_ID = "1" }
 
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "nphies-payments-production"
+database_id = "REPLACE_WITH_PRODUCTION_DATABASE_ID"
+
+# Custom domain configuration for production
+[[env.production.routes]]
+pattern = "nphies.brainsait.com/*"
+custom_domain = true
+
 [env.staging]
 name = "nphies-course-staging"
 vars = { NODE_ENV = "staging", COURSE_PRICE_SAR = "6930", COURSE_ORIGINAL_PRICE_SAR = "9360", MOODLE_URL = "https://lms.brainsait.com", NPHIES_COURSE_ID = "1" }
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "nphies-payments-staging"
+database_id = "REPLACE_WITH_STAGING_DATABASE_ID"

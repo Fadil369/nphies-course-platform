@@ -72,6 +72,10 @@ jspm_packages/
 # Cloudflare
 .wrangler/
 wrangler.toml.bak
+.dev.vars
+
+# Functions dependencies
+functions/node_modules/
 
 # Build outputs
 dist/

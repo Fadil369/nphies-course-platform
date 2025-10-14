@@ -1,0 +1,10 @@
+{
+  "name": "nphies-cloudflare-functions",
+  "version": "1.0.0",
+  "description": "Cloudflare Pages Functions for NPHIES Course Platform",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "stripe": "^14.5.0"
+  }
+}
