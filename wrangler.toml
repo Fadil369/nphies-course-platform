@@ -1,10 +1,65 @@
 name = "nphies-course-landing"
 compatibility_date = "2023-10-30"
 
+# Cloudflare Pages configuration
+pages_build_output_dir = "public"
+
+# D1 Database bindings
+[[d1_databases]]
+binding = "DB"
+database_name = "nphies-payments"
+database_id = "your-database-id-here"
+
+# KV namespace for rate limiting
+[[kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "your-kv-namespace-id-here"
+
 [env.production]
 name = "nphies-course-production"
-vars = { NODE_ENV = "production", COURSE_PRICE_SAR = "6930", COURSE_ORIGINAL_PRICE_SAR = "9360", MOODLE_URL = "https://lms.brainsait.com", NPHIES_COURSE_ID = "1" }
+vars = { 
+    NODE_ENV = "production", 
+    COURSE_PRICE_SAR = "6930", 
+    COURSE_ORIGINAL_PRICE_SAR = "9360", 
+    MOODLE_URL = "https://lms.brainsait.com", 
+    NPHIES_COURSE_ID = "1",
+    ADMIN_EMAIL = "admin@brainsait.com"
+}
+
+# Production D1 database
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "nphies-payments-prod"
+database_id = "your-prod-database-id-here"
+
+# Production KV namespace
+[[env.production.kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "your-prod-kv-namespace-id-here"
+
+# Custom domain routing for production
+[[env.production.routes]]
+pattern = "nphies.brainsait.com/*"
+custom_domain = true
 
 [env.staging]
 name = "nphies-course-staging"
-vars = { NODE_ENV = "staging", COURSE_PRICE_SAR = "6930", COURSE_ORIGINAL_PRICE_SAR = "9360", MOODLE_URL = "https://lms.brainsait.com", NPHIES_COURSE_ID = "1" }
+vars = { 
+    NODE_ENV = "staging", 
+    COURSE_PRICE_SAR = "6930", 
+    COURSE_ORIGINAL_PRICE_SAR = "9360", 
+    MOODLE_URL = "https://lms.brainsait.com", 
+    NPHIES_COURSE_ID = "1",
+    ADMIN_EMAIL = "admin@brainsait.com"
+}
+
+# Staging D1 database
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "nphies-payments-staging"
+database_id = "your-staging-database-id-here"
+
+# Staging KV namespace
+[[env.staging.kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "your-staging-kv-namespace-id-here"
