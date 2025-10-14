@@ -1,60 +1,58 @@
-# This file specifies intentionally untracked files that all Moodle git
-# repositories should ignore. It is recommended not to modify this file in your
-# local clone. Instead, use .git/info/exclude and add new records there as
-# needed.
-#
-# Example: if you deploy a contributed plugin mod/foobar into your site, put
-# the following line into .git/info/exclude file in your Moodle clone:
-# /mod/foobar/
-#
-# See gitignore(5) man page for more details
-#
+# Moodle configuration
+config.php
 
-# Swap files (vim)
-[._]*.s[a-v][a-z]
-[._]*.sw[a-p]
-[._]s[a-rt-v][a-z]
-[._]ss[a-gi-z]
-[._]sw[a-p]
-# Temporary files including undo
-*~
-#
-/config.php
-/tags
-/TAGS
-/cscope.*
-/.patches/
-/.idea/
-.phpstorm.*
-!/.phpstorm.meta.php/
-/.phpstorm.meta.php/*
-!/.phpstorm.meta.php/di.php
-/nbproject/
-CVS
+# Data directory (should be outside web root)
+/moodledata/
+
+# Cache and temporary files
+/cache/
+/localcache/
+/temp/
+/trashdir/
+
+# User uploaded files
+/files/
+/repository/
+
+# Backup files
+*.backup
+/backup/
+
+# Session files
+/sessions/
+
+# PHP error logs
+error_log
+php_errors.log
+
+# System files
 .DS_Store
-/.settings/
-/.project
-/.buildpath
-/.cache
-.phpunit.result.cache
-phpunit.xml
-# Composer support. Do not ignore composer.json, or composer.lock. These should be shipped by us.
-composer.phar
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Local environment files
+.env
+.env.local
+
+# Composer dependencies
 /vendor/
-/behat.yml
-*/yui/build/*/*-coverage.js
-/lib/yuilib/*/build/*/*-coverage.js
-# lib/yuilib/version/module/module-coverage.js
-/lib/yuilib/*/*/*-coverage.js
-atlassian-ide-plugin.xml
+
+# Node modules
 /node_modules/
-/.vscode/
-moodle-plugin-ci.phar
-.eslintignore
-.stylelintignore
-/jsdoc
-/admin/tool/componentlibrary/docs
-/admin/tool/componentlibrary/hugo/site/data/my-index.json
-.hugo_build.lock
-phpcs.xml
-jsconfig.json
+
+# Database dumps
+*.sql
+*.sql.gz
+
+# Large files
+*.zip
+*.tar.gz
+*.rar
