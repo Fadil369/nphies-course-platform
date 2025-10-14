@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📚 Documentation
+    url: https://github.com/Fadil369/nphies-course-platform/blob/main/CLAUDE.md
+    about: View the developer guide and architecture documentation
+  - name: 🔍 Audit Report
+    url: https://github.com/Fadil369/nphies-course-platform/blob/main/AUDIT_REPORT.md
+    about: Review the comprehensive audit report with all identified issues
+  - name: 🛡️ Security Improvements
+    url: https://github.com/Fadil369/nphies-course-platform/blob/main/SECURITY_IMPROVEMENTS.md
+    about: Check already implemented security enhancements
+  - name: 💬 Support
+    url: mailto:support@brainsait.com
+    about: Contact support for technical assistance
