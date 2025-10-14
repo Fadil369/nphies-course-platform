@@ -59,10 +59,6 @@ CREATE INDEX idx_token ON enrollment_tokens(token);
 CREATE INDEX idx_token_email ON enrollment_tokens(student_email);
 CREATE INDEX idx_audit_created ON audit_log(created_at);
 
--- Insert initial data for testing (optional)
--- INSERT INTO payments (payment_id, student_email, student_name, amount, currency, course, payment_method, status)
--- VALUES ('test_payment_001', 'test@example.com', 'Test Student', 6930.00, 'SAR', 'nphies-integration', 'stripe', 'completed');
-
 -- Create trigger to update updated_at timestamp
 CREATE TRIGGER update_payments_timestamp 
     AFTER UPDATE ON payments

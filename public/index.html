@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>دورة NPHIES - التأمين الصحي السعودي وتكامل مقدمي الخدمة</title>
+    <meta name="title" content="دورة NPHIES المتقدمة - التأمين الصحي السعودي وتكامل مقدمي الخدمة">
+    <meta name="description" content="دورة شاملة لمدة 12 أسبوعاً تغطي جميع جوانب منصة NPHIES وتكامل مقدمي الخدمات الصحية في المملكة العربية السعودية. سعر خاص: 6,930 ريال. شهادة معتمدة مع ساعات التطوير المهني المستمر.">
+    <meta name="keywords" content="NPHIES, التأمين الصحي السعودي, تكامل مقدمي الخدمة, FHIR R4, Moodle, دورة تدريبية, BrainSAIT">
+    <meta name="author" content="BrainSAIT">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://nphies.brainsait.com">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nphies.brainsait.com">
+    <meta property="og:title" content="دورة NPHIES المتقدمة - التأمين الصحي السعودي">
+    <meta property="og:description" content="دورة شاملة لمدة 12 أسبوعاً تغطي جميع جوانب منصة NPHIES. سعر خاص: 6,930 ريال. شهادة معتمدة.">
+    <meta property="og:image" content="https://nphies.brainsait.com/assets/nphies-course-og-image.jpg">
+    <meta property="og:locale" content="ar_SA">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://nphies.brainsait.com">
+    <meta name="twitter:title" content="دورة NPHIES المتقدمة - التأمين الصحي السعودي">
+    <meta name="twitter:description" content="دورة شاملة لمدة 12 أسبوعاً تغطي جميع جوانب منصة NPHIES. سعر خاص: 6,930 ريال.">
+    <meta name="twitter:image" content="https://nphies.brainsait.com/assets/nphies-course-og-image.jpg">
+
+    <!-- Alternate Languages -->
+    <link rel="alternate" hreflang="ar" href="https://nphies.brainsait.com?lang=ar">
+    <link rel="alternate" hreflang="en" href="https://nphies.brainsait.com?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://nphies.brainsait.com">
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://js.stripe.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+    <!-- Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Stripe SDK -->
+    <script src="https://js.stripe.com/v3/" defer></script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "name": "Saudi Healthcare Insurance & NPHIES Provider Integration",
+        "description": "Comprehensive 12-week course covering all aspects of NPHIES platform and healthcare provider integration in Saudi Arabia",
+        "provider": {
+            "@type": "Organization",
+            "name": "BrainSAIT",
+            "url": "https://brainsait.com"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "6930",
+            "priceCurrency": "SAR",
+            "url": "https://nphies.brainsait.com",
+            "availability": "https://schema.org/InStock"
+        },
+        "hasCourseInstance": {
+            "@type": "CourseInstance",
+            "courseMode": "online",
+            "courseWorkload": "PT48H",
+            "inLanguage": ["ar", "en"]
+        },
+        "educationalLevel": "Professional",
+        "audience": {
+            "@type": "EducationalAudience",
+            "educationalRole": "Healthcare IT Professionals"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button onclick="toggleLanguage()"
+                class="btn btn-outline-primary btn-sm"
+                aria-label="تبديل اللغة / Switch Language"
+                title="Toggle between Arabic and English">
+            <i class="fas fa-globe" aria-hidden="true"></i>
+            <span id="lang-text">English</span>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="hero-title" data-ar="دورة NPHIES المتقدمة" data-en="Advanced NPHIES Course">
+                            دورة NPHIES المتقدمة
+                        </h1>
+                        <h2 class="hero-subtitle" data-ar="التأمين الصحي السعودي وتكامل مقدمي الخدمة" data-en="Saudi Healthcare Insurance & Provider Integration">
+                            التأمين الصحي السعودي وتكامل مقدمي الخدمة
+                        </h2>
+                        <p class="hero-description" data-ar="دورة شاملة لمدة 12 أسبوعاً تغطي جميع جوانب منصة NPHIES وتكامل مقدمي الخدمات الصحية في المملكة العربية السعودية" data-en="Comprehensive 12-week course covering all aspects of NPHIES platform and healthcare provider integration in Saudi Arabia">
+                            دورة شاملة لمدة 12 أسبوعاً تغطي جميع جوانب منصة NPHIES وتكامل مقدمي الخدمات الصحية في المملكة العربية السعودية
+                        </p>
+                        
+                        <!-- Pricing -->
+                        <div class="pricing-section">
+                            <div class="price-card">
+                                <div class="original-price" data-ar="السعر الأصلي: ٩,٣٦٠ ريال" data-en="Original Price: 9,360 SAR">
+                                    السعر الأصلي: ٩,٣٦٠ ريال
+                                </div>
+                                <div class="special-price" data-ar="عرض خاص: ٦,٩٣٠ ريال" data-en="Special Offer: 6,930 SAR">
+                                    عرض خاص: ٦,٩٣٠ ريال
+                                </div>
+                                <div class="savings" data-ar="وفر ٢,٤٣٠ ريال!" data-en="Save 2,430 SAR!">
+                                    وفر ٢,٤٣٠ ريال!
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Buttons -->
+                        <div class="payment-buttons">
+                            <button id="stripe-button"
+                                    class="btn btn-primary btn-lg payment-btn"
+                                    aria-label="الدفع بالبطاقة الائتمانية - Pay with Credit Card (Visa, Mastercard, Apple Pay)"
+                                    title="Pay with credit card via Stripe">
+                                <i class="fab fa-cc-stripe" aria-hidden="true"></i>
+                                <span data-ar="ادفع بالبطاقة الائتمانية" data-en="Pay with Credit Card">ادفع بالبطاقة الائتمانية</span>
+                            </button>
+                            <button id="paypal-button"
+                                    class="btn btn-warning btn-lg payment-btn"
+                                    aria-label="الدفع عبر PayPal - Pay with PayPal"
+                                    title="Pay with PayPal account">
+                                <i class="fab fa-paypal" aria-hidden="true"></i>
+                                <span data-ar="ادفع عبر PayPal" data-en="Pay with PayPal">ادفع عبر PayPal</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                             alt="Healthcare professionals reviewing NPHIES integration on a computer - محترفو الرعاية الصحية يراجعون تكامل NPHIES"
+                             class="img-fluid rounded-3 shadow-lg"
+                             loading="eager">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Course Features -->
+    <section class="features-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5" data-ar="مميزات الدورة" data-en="Course Features">مميزات الدورة</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-laptop-code feature-icon"></i>
+                        <h4 data-ar="تطبيق عملي" data-en="Hands-on Practice">تطبيق عملي</h4>
+                        <p data-ar="مختبرات افتراضية وتطبيقات عملية على منصة NPHIES" data-en="Virtual labs and practical applications on NPHIES platform">مختبرات افتراضية وتطبيقات عملية على منصة NPHIES</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-certificate feature-icon"></i>
+                        <h4 data-ar="شهادة معتمدة" data-en="Certified Course">شهادة معتمدة</h4>
+                        <p data-ar="شهادة مهنية معتمدة مع ساعات التطوير المهني المستمر" data-en="Professional certificate with CPE credits">شهادة مهنية معتمدة مع ساعات التطوير المهني المستمر</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-users feature-icon"></i>
+                        <h4 data-ar="دعم الخبراء" data-en="Expert Support">دعم الخبراء</h4>
+                        <p data-ar="دعم مباشر من خبراء NPHIES والتأمين الصحي" data-en="Direct support from NPHIES and healthcare insurance experts">دعم مباشر من خبراء NPHIES والتأمين الصحي</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Modules -->
+    <section class="modules-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5" data-ar="محتوى الدورة" data-en="Course Content">محتوى الدورة</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="module-list">
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ١: نظام التأمين الصحي السعودي" data-en="Module 1: Saudi Healthcare Insurance System">الوحدة ١: نظام التأمين الصحي السعودي</h5>
+                        </div>
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ٢: أساسيات منصة NPHIES" data-en="Module 2: NPHIES Platform Fundamentals">الوحدة ٢: أساسيات منصة NPHIES</h5>
+                        </div>
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ٣: تسجيل مقدمي الخدمة" data-en="Module 3: Provider Registration">الوحدة ٣: تسجيل مقدمي الخدمة</h5>
+                        </div>
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ٤: تطبيق FHIR R4" data-en="Module 4: FHIR R4 Implementation">الوحدة ٤: تطبيق FHIR R4</h5>
+                        </div>
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ٥: معالجة المطالبات" data-en="Module 5: Claims Processing">الوحدة ٥: معالجة المطالبات</h5>
+                        </div>
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ٦: تكامل دورة الإيرادات" data-en="Module 6: Revenue Cycle Integration">الوحدة ٦: تكامل دورة الإيرادات</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="module-list">
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ٧: التحقق من الأهلية والمزايا" data-en="Module 7: Eligibility & Benefits Verification">الوحدة ٧: التحقق من الأهلية والمزايا</h5>
+                        </div>
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ٨: ضمان الجودة والاختبار" data-en="Module 8: Quality Assurance & Testing">الوحدة ٨: ضمان الجودة والاختبار</h5>
+                        </div>
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ٩: الامتثال والمتطلبات التنظيمية" data-en="Module 9: Compliance & Regulatory Requirements">الوحدة ٩: الامتثال والمتطلبات التنظيمية</h5>
+                        </div>
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ١٠: استكشاف الأخطاء والدعم" data-en="Module 10: Troubleshooting & Support">الوحدة ١٠: استكشاف الأخطاء والدعم</h5>
+                        </div>
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ١١: سيناريوهات التكامل المتقدمة" data-en="Module 11: Advanced Integration Scenarios">الوحدة ١١: سيناريوهات التكامل المتقدمة</h5>
+                        </div>
+                        <div class="module-item">
+                            <h5 data-ar="الوحدة ١٢: المشروع النهائي" data-en="Module 12: Capstone Project">الوحدة ١٢: المشروع النهائي</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-4">
+        <div class="container text-center">
+            <p data-ar="© ٢٠٢٥ BrainSAIT. جميع الحقوق محفوظة." data-en="© 2025 BrainSAIT. All rights reserved.">© ٢٠٢٥ BrainSAIT. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="paymentModalLabel" data-ar="إتمام الدفع" data-en="Complete Payment">إتمام الدفع</h5>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="إغلاق / Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="card-element" class="form-label" data-ar="معلومات البطاقة" data-en="Card Information">معلومات البطاقة</label>
+                    <div id="card-element" role="textbox" aria-label="Credit card number input"></div>
+                    <div id="card-errors" role="alert" aria-live="polite"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal"
+                            aria-label="إلغاء / Cancel"
+                            data-ar="إلغاء"
+                            data-en="Cancel">إلغاء</button>
+                    <button type="button"
+                            id="submit-payment"
+                            class="btn btn-primary"
+                            aria-label="ادفع ٦,٩٣٠ ريال / Pay 6,930 SAR"
+                            data-ar="ادفع ٦,٩٣٠ ريال"
+                            data-en="Pay 6,930 SAR">ادفع ٦,٩٣٠ ريال</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+<!-- Test deployment Tue Oct 14 14:27:05 +03 2025 -->
