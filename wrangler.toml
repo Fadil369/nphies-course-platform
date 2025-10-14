@@ -1,75 +1,10 @@
 name = "nphies-course-landing"
-main = "server.js"
 compatibility_date = "2023-10-30"
 
 [env.production]
 name = "nphies-course-production"
-route = "nphies.brainsait.com/*"
+vars = { NODE_ENV = "production", COURSE_PRICE_SAR = "6930", COURSE_ORIGINAL_PRICE_SAR = "9360", MOODLE_URL = "https://lms.brainsait.com", NPHIES_COURSE_ID = "1" }
 
 [env.staging]
 name = "nphies-course-staging"
-route = "staging-nphies.brainsait.com/*"
-
-# Environment variables (set in Cloudflare dashboard)
-[vars]
-NODE_ENV = "production"
-COURSE_PRICE_SAR = "6930"
-COURSE_ORIGINAL_PRICE_SAR = "9360"
-MOODLE_URL = "https://lms.brainsait.com"
-NPHIES_COURSE_ID = "1"
-
-# Build configuration
-[build]
-command = "npm run build"
-cwd = "."
-watch_dir = "."
-
-# Pages configuration for static hosting
-[[pages_build_output_dir]]
-output_dir = "."
-
-# Custom domains
-[[route]]
-pattern = "nphies.brainsait.com/*"
-zone_name = "brainsait.com"
-
-# Headers for security and performance
-[[headers]]
-for = "/*"
-[headers.values]
-X-Frame-Options = "DENY"
-X-Content-Type-Options = "nosniff"
-X-XSS-Protection = "1; mode=block"
-Referrer-Policy = "strict-origin-when-cross-origin"
-Content-Security-Policy = "default-src 'self' https:; script-src 'self' 'unsafe-inline' https://js.stripe.com https://www.paypal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://www.paypal.com;"
-
-# Cache control for static assets
-[[headers]]
-for = "*.css"
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-for = "*.js"
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-for = "*.woff2"
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-
-# Redirects
-[[redirects]]
-from = "/course"
-to = "https://lms.brainsait.com/nphies/courses/integrations"
-status = 302
-
-[[redirects]]
-from = "/success"
-to = "/?payment=success"
-status = 302
-
-# Functions for serverless backend
-[functions]
-directory = "functions"
+vars = { NODE_ENV = "staging", COURSE_PRICE_SAR = "6930", COURSE_ORIGINAL_PRICE_SAR = "9360", MOODLE_URL = "https://lms.brainsait.com", NPHIES_COURSE_ID = "1" }
