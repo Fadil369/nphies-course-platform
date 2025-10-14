@@ -23,9 +23,6 @@ jobs:
     - name: Install dependencies
       run: npm ci
       
-    - name: Build project
-      run: npm run build --if-present
-      
     - name: Deploy to Cloudflare Pages
       uses: cloudflare/pages-action@v1
       with:
@@ -34,4 +31,3 @@ jobs:
         projectName: nphies-course-platform
         directory: .
         gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-        wranglerVersion: '3'
