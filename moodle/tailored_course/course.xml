@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<course id="1" contextid="2">
+  <shortname>NPHIES-STAKEHOLDERS-AR-EN</shortname>
+  <fullname>NPHIES for Saudi Healthcare Insurance Stakeholders (AR/EN)</fullname>
+  <idnumber>NPHIES-TAILORED-001</idnumber>
+  <summary>Powered by BRAINSAIT برينسايت. 8–16 hour bilingual workshop focusing on core NPHIES flows, FHIR essentials, compliance, and KPIs for local stakeholders.</summary>
+  <format>topics</format>
+  <numsections>4</numsections>
+  <enablecompletion>1</enablecompletion>
+  <visible>1</visible>
+  <lang>en</lang>
+  <tags>
+    <tag><name>NPHIES</name><rawname>NPHIES</rawname></tag>
+    <tag><name>Saudi Arabia</name><rawname>Saudi Arabia</rawname></tag>
+    <tag><name>Stakeholders</name><rawname>Stakeholders</rawname></tag>
+  </tags>
+</course>

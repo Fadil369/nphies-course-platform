@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<activity modulename="quiz">
+  <name>BRAINSAIT برينسايت Quiz — Core Flows (AR/EN)</name>
+  <intro>Short quiz covering eligibility, pre-auth, and claims.</intro>
+  <questionsfile>../../../../quizzes_tailored_brainsait.xml</questionsfile>
+  <timelimit>1200</timelimit>
+  <attempts>2</attempts>
+  <grademethod>1</grademethod>
+</activity>

@@ -1,4 +1,6 @@
 # NPHIES Course Landing Page & Payment Integration
+[Tailored AR/EN Stakeholder Course added — see README_TAILORED.md]
+
 
 Complete bilingual (Arabic/English) landing page with Stripe and PayPal payment integration for the NPHIES Healthcare Insurance Integration course.
 

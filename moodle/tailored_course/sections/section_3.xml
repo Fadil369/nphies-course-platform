@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section id="3">
+  <number>3</number>
+  <name>Module 3 — FHIR R4 Essentials (AR/EN)</name>
+  <summary><![CDATA[
+    <p>EN: Patient, Coverage, Encounter, Claim/ClaimResponse. AR: أهم الموارد وفهم الاستجابات.</p>
+  ]]></summary>
+  <visible>1</visible>
+</section>

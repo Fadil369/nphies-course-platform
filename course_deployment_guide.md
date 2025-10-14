@@ -1,4 +1,6 @@
 # NPHIES Course Deployment Guide
+Note: New tailored AR/EN stakeholder track included. Package moodle/tailored_course into .mbz via Moodle backup tool.
+
 ## Complete Implementation Roadmap for academy.lms.brainsait.com
 
 ### Executive Summary

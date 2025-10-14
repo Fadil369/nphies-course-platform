@@ -1,4 +1,15 @@
 # Moodle Course Package Structure
+# Tailored Stakeholder Track (AR/EN) — 8–16h
+
+This adds a concise AR/EN stakeholder course with BRAINSAIT برينسايت quizzes and a Moodle skeleton ready to export as .mbz.
+
+Files:
+- tailored_course_outline.md
+- quizzes_tailored_brainsait.xml
+- moodle/tailored_course/ (course.xml, sections, activities, backup manifest)
+
+---
+
 ## NPHIES Course Deployment for academy.lms.brainsait.com
 
 ### Course Package Structure

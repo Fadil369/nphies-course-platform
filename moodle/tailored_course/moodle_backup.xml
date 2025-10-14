@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moodle_backup>
+  <details>
+    <name>NPHIES-STAKEHOLDERS-AR-EN</name>
+    <type>course</type>
+    <format>moodle2</format>
+    <moodle_version>2024051700</moodle_version>
+    <moodle_release>4.4</moodle_release>
+  </details>
+  <contents>
+    <file>course.xml</file>
+    <file>sections/section_1.xml</file>
+    <file>sections/section_2.xml</file>
+    <file>sections/section_3.xml</file>
+    <file>sections/section_4.xml</file>
+    <file>activities/quiz/brainsait_quiz.xml</file>
+  </contents>
+</moodle_backup>

@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moodle_backup>
+  <information>
+    <name>NPHIES Healthcare Insurance Integration Course</name>
+    <moodle_version>4.3</moodle_version>
+    <moodle_release>4.3+ (Build: 20231009)</moodle_release>
+    <backup_version>2023111300</backup_version>
+    <backup_release>4.3+</backup_release>
+    <backup_date>1697270400</backup_date>
+    <mnet_remoteusers>0</mnet_remoteusers>
+    <include_file_references_to_external_content>0</include_file_references_to_external_content>
+    <original_wwwroot>https://academy.lms.brainsait.com</original_wwwroot>
+    <original_site_identifier_hash>brainsait_nphies_2025</original_site_identifier_hash>
+    <original_course_id>1</original_course_id>
+    <original_course_format>topics</original_course_format>
+    <original_course_fullname>Saudi Healthcare Insurance &amp; NPHIES Integration</original_course_fullname>
+    <original_course_shortname>NPHIES-2025</original_course_shortname>
+    <original_course_startdate>1697270400</original_course_startdate>
+    <original_course_enddate>1704067200</original_course_enddate>
+    <original_system_contextid>1</original_system_contextid>
+  </information>
+
+  <course id="1" contextid="2">
+    <shortname>NPHIES-2025</shortname>
+    <fullname>Saudi Healthcare Insurance &amp; NPHIES Integration</fullname>
+    <idnumber>NPHIES-COURSE-001</idnumber>
+    <summary><![CDATA[
+      <p><strong>English:</strong> Comprehensive 12-week course covering Saudi healthcare insurance market and NPHIES provider integration. Learn FHIR R4 implementation, API integration, compliance requirements, and real-world application through hands-on labs and case studies.</p>
+      
+      <p><strong>العربية:</strong> دورة شاملة لمدة 12 أسبوعاً تغطي سوق التأمين الصحي السعودي وتكامل مقدمي خدمة NPHIES. تعلم تطبيق FHIR R4، تكامل API، متطلبات الامتثال، والتطبيق العملي من خلال المختبرات العملية ودراسات الحالة.</p>
+      
+      <h3>Course Highlights | أبرز ما في الدورة:</h3>
+      <ul>
+        <li>✅ 12 comprehensive modules | 12 وحدة شاملة</li>
+        <li>✅ Hands-on NPHIES integration labs | مختبرات تكامل NPHIES العملية</li>
+        <li>✅ Real-world case studies | دراسات حالة من العالم الحقيقي</li>
+        <li>✅ Bilingual Arabic/English support | دعم ثنائي اللغة عربي/إنجليزي</li>
+        <li>✅ Industry expert mentorship | إرشاد خبراء الصناعة</li>
+        <li>✅ Professional certification | شهادة مهنية</li>
+      </ul>
+    ]]></summary>
+    <summaryformat>1</summaryformat>
+    <format>topics</format>
+    <showgrades>1</showgrades>
+    <newsitems>5</newsitems>
+    <startdate>1697270400</startdate>
+    <enddate>1704067200</enddate>
+    <numsections>12</numsections>
+    <maxbytes>104857600</maxbytes>
+    <showreports>1</showreports>
+    <visible>1</visible>
+    <groupmode>1</groupmode>
+    <groupmodeforce>0</groupmodeforce>
+    <defaultgroupingid>0</defaultgroupingid>
+    <lang>en</lang>
+    <theme>brainsait_healthcare</theme>
+    <timecreated>1697270400</timecreated>
+    <timemodified>1697270400</timemodified>
+    <requested>0</requested>
+    <enablecompletion>1</enablecompletion>
+    <completionnotify>1</completionnotify>
+    <hiddensections>0</hiddensections>
+    <coursedisplay>0</coursedisplay>
+
+    <!-- Course Sections -->
+    <sections>
+      <!-- Section 0: Course Introduction -->
+      <section id="0">
+        <number>0</number>
+        <name>Course Introduction | مقدمة الدورة</name>
+        <summary><![CDATA[
+          <h2>Welcome to NPHIES Integration Course | مرحباً بكم في دورة تكامل NPHIES</h2>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <h3>English</h3>
+              <p>This comprehensive course will equip you with the knowledge and skills needed to successfully integrate healthcare systems with Saudi Arabia's National Platform for Health Information Exchange Services (NPHIES).</p>
+              
+              <h4>What You'll Learn:</h4>
+              <ul>
+                <li>Saudi healthcare insurance landscape and regulations</li>
+                <li>NPHIES platform architecture and components</li>
+                <li>FHIR R4 implementation for healthcare data exchange</li>
+                <li>Provider registration and certification processes</li>
+                <li>Claims processing and revenue cycle integration</li>
+                <li>Compliance and security requirements</li>
+              </ul>
+            </div>
+            
+            <div class="col-md-6" dir="rtl">
+              <h3>العربية</h3>
+              <p>ستزودك هذه الدورة الشاملة بالمعرفة والمهارات اللازمة لتكامل الأنظمة الصحية بنجاح مع المنصة الوطنية لخدمات تبادل المعلومات الصحية (NPHIES) في المملكة العربية السعودية.</p>
+              
+              <h4>ما ستتعلمه:</h4>
+              <ul>
+                <li>المشهد التأميني الصحي السعودي واللوائح</li>
+                <li>هندسة منصة NPHIES ومكوناتها</li>
+                <li>تطبيق FHIR R4 لتبادل البيانات الصحية</li>
+                <li>عمليات تسجيل واعتماد مقدمي الخدمة</li>
+                <li>معالجة المطالبات وتكامل دورة الإيرادات</li>
+                <li>متطلبات الامتثال والأمان</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="alert alert-info">
+            <h4><i class="fa fa-info-circle"></i> Course Prerequisites | متطلبات الدورة</h4>
+            <ul>
+              <li>Basic understanding of healthcare systems | فهم أساسي للأنظمة الصحية</li>
+              <li>Programming experience (Python/JavaScript preferred) | خبرة في البرمجة (يفضل Python/JavaScript)</li>
+              <li>Familiarity with APIs and web services | إلمام بـ APIs وخدمات الويب</li>
+              <li>Healthcare IT background (recommended) | خلفية في تقنية المعلومات الصحية (مستحسن)</li>
+            </ul>
+          </div>
+        ]]></summary>
+        <summaryformat>1</summaryformat>
+        <sequence></sequence>
+        <visible>1</visible>
+      </section>
+
+      <!-- Section 1: Saudi Healthcare Insurance Landscape -->
+      <section id="1">
+        <number>1</number>
+        <name>Module 1: Saudi Healthcare Insurance Landscape | الوحدة 1: المشهد التأميني الصحي السعودي</name>
+        <summary><![CDATA[
+          <p><strong>Duration:</strong> Week 1 | <strong>المدة:</strong> الأسبوع الأول</p>
+          <p><strong>Learning Time:</strong> 4 hours | <strong>وقت التعلم:</strong> 4 ساعات</p>
+          
+          <h4>Learning Objectives | الأهداف التعليمية:</h4>
+          <ul>
+            <li>Understand Saudi healthcare system structure | فهم هيكل النظام الصحي السعودي</li>
+            <li>Identify key regulatory bodies and stakeholders | تحديد الجهات التنظيمية وأصحاب المصلحة الرئيسيين</li>
+            <li>Analyze insurance market dynamics | تحليل ديناميكيات السوق التأميني</li>
+            <li>Assess Vision 2030 impact on healthcare | تقييم تأثير رؤية 2030 على الرعاية الصحية</li>
+          </ul>
+        ]]></summary>
+        <summaryformat>1</summaryformat>
+        <sequence>1,2,3,4,5</sequence>
+        <visible>1</visible>
+      </section>
+
+      <!-- Section 2: NPHIES Platform Foundation -->
+      <section id="2">
+        <number>2</number>
+        <name>Module 2: NPHIES Platform Foundation | الوحدة 2: أساسيات منصة NPHIES</name>
+        <summary><![CDATA[
+          <p><strong>Duration:</strong> Week 2 | <strong>المدة:</strong> الأسبوع الثاني</p>
+          <p><strong>Learning Time:</strong> 6 hours | <strong>وقت التعلم:</strong> 6 ساعات</p>
+          
+          <h4>Learning Objectives | الأهداف التعليمية:</h4>
+          <ul>
+            <li>Master NPHIES architecture and components | إتقان هندسة ومكونات NPHIES</li>
+            <li>Implement OAuth 2.0 authentication | تطبيق مصادقة OAuth 2.0</li>
+            <li>Understand API security protocols | فهم بروتوكولات أمان API</li>
+            <li>Configure integration touchpoints | تكوين نقاط التكامل</li>
+          </ul>
+        ]]></summary>
+        <summaryformat>1</summaryformat>
+        <sequence>6,7,8,9,10</sequence>
+        <visible>1</visible>
+      </section>
+
+      <!-- Section 3: Provider Registration & Onboarding -->
+      <section id="3">
+        <number>3</number>
+        <name>Module 3: Provider Registration &amp; Onboarding | الوحدة 3: تسجيل وإدراج مقدمي الخدمة</name>
+        <summary><![CDATA[
+          <p><strong>Duration:</strong> Week 3 | <strong>المدة:</strong> الأسبوع الثالث</p>
+          <p><strong>Learning Time:</strong> 5 hours | <strong>وقت التعلم:</strong> 5 ساعات</p>
+          
+          <h4>Learning Objectives | الأهداف التعليمية:</h4>
+          <ul>
+            <li>Execute provider registration process | تنفيذ عملية تسجيل مقدم الخدمة</li>
+            <li>Configure digital certificates | تكوين الشهادات الرقمية</li>
+            <li>Validate system connectivity | التحقق من اتصال النظام</li>
+            <li>Implement compliance procedures | تطبيق إجراءات الامتثال</li>
+          </ul>
+        ]]></summary>
+        <summaryformat>1</summaryformat>
+        <sequence>11,12,13,14,15</sequence>
+        <visible>1</visible>
+      </section>
+
+      <!-- Section 4: FHIR R4 Implementation -->
+      <section id="4">
+        <number>4</number>
+        <name>Module 4: FHIR R4 Implementation | الوحدة 4: تطبيق FHIR R4</name>
+        <summary><![CDATA[
+          <p><strong>Duration:</strong> Week 4 | <strong>المدة:</strong> الأسبوع الرابع</p>
+          <p><strong>Learning Time:</strong> 8 hours | <strong>وقت التعلم:</strong> 8 ساعات</p>
+          
+          <h4>Learning Objectives | الأهداف التعليمية:</h4>
+          <ul>
+            <li>Master FHIR R4 resource creation | إتقان إنشاء موارد FHIR R4</li>
+            <li>Implement BrainSAIT OID namespace | تطبيق مساحة اسم BrainSAIT OID</li>
+            <li>Map local data to FHIR standards | ربط البيانات المحلية بمعايير FHIR</li>
+            <li>Validate Saudi-specific profiles | التحقق من الملفات الشخصية السعودية</li>
+          </ul>
+        ]]></summary>
+        <summaryformat>1</summaryformat>
+        <sequence>16,17,18,19,20</sequence>
+        <visible>1</visible>
+      </section>
+
+      <!-- Additional sections for modules 5-12 would follow the same pattern -->
+      
+    </sections>
+
+    <!-- Course Activities -->
+    <activities>
+      <!-- Module 1 Activities -->
+      <activity id="1" moduleid="1" modulename="page">
+        <name>Module 1 Introduction | مقدمة الوحدة 1</name>
+        <intro>Welcome to Module 1: Saudi Healthcare Insurance Landscape</intro>
+        <content>Content from module1.md</content>
+      </activity>
+
+      <activity id="2" moduleid="2" modulename="forum">
+        <name>Healthcare Stakeholder Discussion | نقاش أصحاب المصلحة الصحية</name>
+        <intro>Discuss the roles and relationships of healthcare stakeholders in Saudi Arabia</intro>
+        <type>general</type>
+      </activity>
+
+      <activity id="3" moduleid="3" modulename="quiz">
+        <name>Module 1 Assessment | تقييم الوحدة 1</name>
+        <intro>Test your understanding of the Saudi healthcare insurance landscape</intro>
+        <questions>Questions from quizzes_tailored_brainsait.xml</questions>
+      </activity>
+
+      <!-- Module 2 Activities -->
+      <activity id="4" moduleid="4" modulename="scorm">
+        <name>NPHIES Architecture Explorer | مستكشف هندسة NPHIES</name>
+        <intro>Interactive exploration of NPHIES platform components</intro>
+        <reference>nphies_architecture_scorm.zip</reference>
+      </activity>
+
+      <activity id="5" moduleid="5" modulename="assign">
+        <name>API Integration Lab | مختبر تكامل API</name>
+        <intro>Hands-on implementation of NPHIES API authentication</intro>
+        <assignmenttype>uploadsingle</assignmenttype>
+      </activity>
+
+    </activities>
+
+    <!-- Course Completion Criteria -->
+    <completion>
+      <completionview>1</completionview>
+      <completiongrade>1</completiongrade>
+      <completionpassgrade>1</completionpassgrade>
+      <completionactivity>1</completionactivity>
+      <completiondate>1704067200</completiondate>
+    </completion>
+
+    <!-- Grading -->
+    <gradebook>
+      <grade_categories>
+        <grade_category id="1">
+          <fullname>Module Assessments | تقييمات الوحدات</fullname>
+          <aggregation>13</aggregation>
+          <keephigh>0</keephigh>
+          <droplow>0</droplow>
+          <aggregateonlygraded>1</aggregateonlygraded>
+          <aggregateoutcomes>0</aggregateoutcomes>
+          <weight>60.0</weight>
+        </grade_category>
+        
+        <grade_category id="2">
+          <fullname>Practical Activities | الأنشطة العملية</fullname>
+          <aggregation>13</aggregation>
+          <keephigh>0</keephigh>
+          <droplow>0</droplow>
+          <aggregateonlygraded>1</aggregateonlygraded>
+          <aggregateoutcomes>0</aggregateoutcomes>
+          <weight>25.0</weight>
+        </grade_category>
+        
+        <grade_category id="3">
+          <fullname>Participation | المشاركة</fullname>
+          <aggregation>13</aggregation>
+          <keephigh>0</keephigh>
+          <droplow>0</droplow>
+          <aggregateonlygraded>1</aggregateonlygraded>
+          <aggregateoutcomes>0</aggregateoutcomes>
+          <weight>15.0</weight>
+        </grade_category>
+      </grade_categories>
+    </gradebook>
+
+  </course>
+</moodle_backup>

@@ -1,0 +1,33 @@
+<!-- BRAINSAIT برينسايت Quizzes (AR/EN) for Tailored Stakeholder Track -->
+<quiz>
+  <name>Stakeholder Essentials (AR/EN)</name>
+  <question type="multichoice">
+    <name>Who mandates health insurance policies in KSA? / من هي الجهة المنظمة لسياسات التأمين الصحي في المملكة؟</name>
+    <questiontext>Choose one.</questiontext>
+    <answer fraction="100"><text>CCHI</text></answer>
+    <answer fraction="0"><text>MOE</text></answer>
+    <answer fraction="0"><text>Municipality</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name>Primary use of CoverageEligibilityResponse? / الغرض الأساسي من استجابة أهلية التغطية؟</name>
+    <questiontext>Choose one.</questiontext>
+    <answer fraction="100"><text>Verify benefits and coverage status</text></answer>
+    <answer fraction="0"><text>Issue payment</text></answer>
+    <answer fraction="0"><text>Schedule appointments</text></answer>
+  </question>
+
+  <question type="truefalse">
+    <name>ClaimResponse includes adjudication outcomes / تتضمن استجابة المطالبة نتائج التسوية</name>
+    <questiontext>True or False?</questiontext>
+    <answer fraction="100"><text>true</text></answer>
+    <answer fraction="0"><text>false</text></answer>
+  </question>
+
+  <question type="shortanswer">
+    <name>Top denial reason you can reduce via pre-authorization / سبب شائع للرفض يمكن تقليله عبر التفويض المسبق</name>
+    <questiontext>Type a short phrase.</questiontext>
+    <answer fraction="100"><text>lack of authorization</text></answer>
+    <answer fraction="100"><text>missing pre-authorization</text></answer>
+  </question>
+</quiz>

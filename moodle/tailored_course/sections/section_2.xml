@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section id="2">
+  <number>2</number>
+  <name>Module 2 — NPHIES Core Flows (AR/EN)</name>
+  <summary><![CDATA[
+    <p>EN: Eligibility, Benefits, Pre-Auth, Claims. AR: الأهلية، المزايا، التفويض المسبق، المطالبات.</p>
+    <p>Demo + errors and resolutions.</p>
+  ]]></summary>
+  <visible>1</visible>
+</section>
