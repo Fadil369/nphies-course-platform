@@ -1,0 +1,226 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+jobs:
+  # PHP Syntax Check
+  php-syntax:
+    name: PHP Syntax Check
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.3'
+        extensions: mysqli, gd, zip, intl, soap, xmlrpc, curl
+        coverage: none
+    
+    - name: Check PHP syntax
+      run: |
+        find . -name "*.php" -not -path "./vendor/*" -not -path "./node_modules/*" -exec php -l {} \; | grep -v "No syntax errors"
+
+  # Composer Dependencies
+  composer-validate:
+    name: Validate Composer
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.3'
+        tools: composer:v2
+    
+    - name: Validate composer.json
+      run: composer validate --strict
+    
+    - name: Cache Composer dependencies
+      uses: actions/cache@v3
+      with:
+        path: vendor
+        key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-composer-
+    
+    - name: Install dependencies
+      run: composer install --prefer-dist --no-progress --no-interaction
+
+  # NPM Dependencies
+  npm-check:
+    name: NPM Dependencies Check
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci --prefer-offline --no-audit
+    
+    - name: Check for outdated packages
+      run: npm outdated || true
+    
+    - name: Audit dependencies
+      run: npm audit --audit-level=moderate
+
+  # Security Scanning
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Run Trivy vulnerability scanner
+      uses: aquasecurity/trivy-action@master
+      with:
+        scan-type: 'fs'
+        scan-ref: '.'
+        format: 'sarif'
+        output: 'trivy-results.sarif'
+        severity: 'CRITICAL,HIGH'
+    
+    - name: Upload Trivy results to GitHub Security
+      uses: github/codeql-action/upload-sarif@v3
+      if: always()
+      with:
+        sarif_file: 'trivy-results.sarif'
+
+  # Code Quality
+  code-quality:
+    name: Code Quality Check
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.3'
+        tools: composer:v2
+    
+    - name: Install dependencies
+      run: composer install --prefer-dist --no-progress
+    
+    # Note: Add PHPCS/PHPMD when configured
+    - name: Check for hardcoded credentials
+      run: |
+        if grep -r "password\s*=\s*['\"][^'\"]*['\"]" --include="*.php" --exclude-dir={vendor,node_modules,lang,lib} . | grep -v "// " | grep -v "^\s*\*"; then
+          echo "⚠️ Warning: Potential hardcoded credentials found"
+          exit 1
+        fi
+    
+    - name: Check for SQL injection risks
+      run: |
+        if grep -r "mysql_query\|mysqli_query.*\$" --include="*.php" --exclude-dir={vendor,node_modules,lang,lib} . | grep -v "^\s*//"; then
+          echo "⚠️ Warning: Potential SQL injection risk found"
+          exit 1
+        fi
+
+  # PHPUnit Tests
+  phpunit:
+    name: PHPUnit Tests
+    runs-on: ubuntu-latest
+    
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: rootpass
+          MYSQL_DATABASE: moodle_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.3'
+        extensions: mysqli, gd, zip, intl, soap, xmlrpc, curl
+        coverage: xdebug
+    
+    - name: Install Composer dependencies
+      run: composer install --prefer-dist --no-progress
+    
+    - name: Create Moodle data directory
+      run: |
+        mkdir -p $GITHUB_WORKSPACE/moodledata
+        chmod 777 $GITHUB_WORKSPACE/moodledata
+    
+    - name: Configure Moodle for testing
+      run: |
+        cp config-dist.php config.php
+        sed -i "s/'localhost'/'127.0.0.1'/g" config.php
+        sed -i "s/'username'/'root'/g" config.php
+        sed -i "s/'password'/'rootpass'/g" config.php
+        sed -i "s/'moodle'/'moodle_test'/g" config.php
+        echo "\$CFG->phpunit_dataroot = '$GITHUB_WORKSPACE/phpunit_data';" >> config.php
+        echo "\$CFG->phpunit_prefix = 'phpu_';" >> config.php
+    
+    - name: Initialize PHPUnit
+      run: php admin/tool/phpunit/cli/init.php
+    
+    - name: Run PHPUnit tests
+      run: vendor/bin/phpunit --coverage-text --coverage-clover=coverage.xml
+    
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        files: ./coverage.xml
+        flags: phpunit
+        name: codecov-umbrella
+
+  # Build Status Summary
+  build-summary:
+    name: Build Summary
+    runs-on: ubuntu-latest
+    needs: [php-syntax, composer-validate, npm-check, security-scan, code-quality]
+    if: always()
+    
+    steps:
+    - name: Check build status
+      run: |
+        echo "Build Summary:"
+        echo "PHP Syntax: ${{ needs.php-syntax.result }}"
+        echo "Composer: ${{ needs.composer-validate.result }}"
+        echo "NPM: ${{ needs.npm-check.result }}"
+        echo "Security: ${{ needs.security-scan.result }}"
+        echo "Code Quality: ${{ needs.code-quality.result }}"
+        
+        if [[ "${{ needs.php-syntax.result }}" == "failure" || 
+              "${{ needs.composer-validate.result }}" == "failure" || 
+              "${{ needs.code-quality.result }}" == "failure" ]]; then
+          echo "❌ Build failed"
+          exit 1
+        else
+          echo "✅ Build passed"
+        fi

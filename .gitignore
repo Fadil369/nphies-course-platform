@@ -41,6 +41,7 @@ Thumbs.db
 # Local environment files
 .env
 .env.local
+.env.*.local
 
 # Composer dependencies
 /vendor/
@@ -56,3 +57,48 @@ Thumbs.db
 *.zip
 *.tar.gz
 *.rar
+
+# Build artifacts
+/build/
+/dist/
+/coverage/
+/.phpunit.cache/
+/phpunit_data/
+
+# Test files
+/behat_data/
+/behatrun/
+
+# Logs
+*.log
+/logs/
+
+# Temporary files
+/tmp/
+*.tmp
+
+# OS generated files
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Security and sensitive files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets.yml
+credentials.yml
+
+# CI/CD
+.gitlab-ci-local/
+
+# Editor backups
+*~
+*.orig
+*.rej
+
+# Generated documentation
+/docs/_build/
+/site/
